@@ -1,0 +1,9 @@
+{
+  "name": "Svenska – Schwedisch lernen A1",
+  "short_name": "Svenska",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F4EF",
+  "theme_color": "#20364D",
+  "icons": []
+}

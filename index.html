@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#20364D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Svenska">
+  <link rel="manifest" href="manifest.webmanifest">
+      <meta property="og:title" content="Svenska – Schwedisch lernen">
+  <meta property="og:description" content="Deine persönliche Schwedisch-Lernapp auf A1-Niveau.">
+  <title>Svenska – Schwedisch lernen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>Svenska</h1>
+        <p>Din svenska resa börjar här.</p>
+      </div>
+      <span class="level">A1</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="home-view">
+      <section class="greeting greeting-row">
+        <div class="greeting-copy">
+          <p class="eyebrow">VÄLKOMMEN</p>
+          <h2>🇸🇪 Hej! Vad roligt att se dig.</h2>
+          <p>Schön, dass du heute Schwedisch lernst.</p>
+        </div>
+
+        <div class="streak-badge" aria-label="Aktuelle Lernserie">
+          <span class="streak-flame" aria-hidden="true">🫎</span>
+          <strong id="home-current-streak">0</strong>
+          <span>Tage in Folge</span>
+        </div>
+      </section>
+
+
+
+      <section class="learning">
+        <h2>Dein Lernbereich</h2>
+        <div class="module-grid">
+          <button class="module" onclick="openLearning('flashcards')">
+            <strong>Karteikarten</strong>
+            <small>Wörter lernen und wiederholen</small>
+          </button>
+          <button class="module" onclick="openLearning('writing')">
+            <strong>Schreibmodus</strong>
+            <small>Übersetzungen selbst schreiben</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="daily-section" aria-label="Satz des Tages">
+        <article class="daily-card sentence-card">
+          <div class="daily-card-heading">
+            <div>
+              <p class="eyebrow">DAGENS MENING</p>
+              <h2>Satz des Tages</h2>
+            </div>
+            <span class="daily-tag">Jeden Tag neu</span>
+          </div>
+          <p id="daily-sentence-swedish" class="daily-swedish">Der Satz wird geladen …</p>
+          <p id="daily-sentence-german" class="daily-german"></p>
+        </article>
+      </section>
+
+    </section>
+
+    <section id="learning-view" class="page-view" hidden>
+      <button class="back-button" onclick="showPage('home')">← Zurück</button>
+      <h2 id="learning-title"></h2>
+      <p id="learning-description" class="muted"></p>
+
+      <div class="learning-settings">
+        <label for="topic-select">Vokabelauswahl</label>
+        <select id="topic-select"></select>
+        <button id="direction-button" class="reveal-button" onclick="toggleDirection()">
+          Sprachrichtung: Schwedisch → Deutsch
+        </button>
+      </div>
+
+      <div id="flashcard-area" hidden>
+        <p id="word-counter" class="word-counter"></p>
+        <div class="flashcard-stack">
+          <div id="next-card" class="flashcard next-card">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="swedish-label" id="next-card-label">SVENSKA</span>
+                <h3 id="next-card-word"></h3>
+                <p class="card-hint">Antippen zum Umdrehen</p>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="swedish-label" id="next-card-back-label">DEUTSCH</span>
+                <h3 id="next-card-back-word"></h3>
+                <p class="card-hint">Nach links oder rechts wischen</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="swipe-card" class="flashcard current-card">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="swedish-label" id="card-front-label">SVENSKA</span>
+                <h3 id="card-front-word"></h3>
+                <p class="card-hint">Antippen zum Umdrehen</p>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="swedish-label" id="card-back-label">DEUTSCH</span>
+                <h3 id="card-back-word"></h3>
+                <p class="card-hint">Nach links oder rechts wischen</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="swipe-hint">← Unsicher <span>Sicher →</span></p>
+        <div class="rating-buttons">
+          <button class="unsure-button" onclick="rateCard(false)">Unsicher</button>
+          <button class="sure-button" onclick="rateCard(true)">Sicher</button>
+        </div>
+      </div>
+
+      <div id="writing-area" hidden>
+        <p id="writing-counter" class="word-counter"></p>
+        <div class="question-card">
+          <span class="swedish-label" id="writing-label">SVENSKA</span>
+          <h3 id="writing-question"></h3>
+        </div>
+        <input id="writing-answer" type="text" placeholder="Deine Übersetzung ..." autocomplete="off"
+          enterkeyhint="done">
+        <button class="reveal-button" onclick="checkWritingAnswer()">Antwort überprüfen</button>
+        <p id="writing-feedback" aria-live="polite"></p>
+        <button id="writing-next" class="next-button" onclick="nextWritingWord()" hidden>Weiter →</button>
+      </div>
+
+      <p id="empty-learning" class="empty-message" hidden></p>
+    </section>
+
+    <section id="vocabulary-view" class="page-view" hidden>
+      <h2>Deine Vokabeln</h2>
+      <p class="muted">Verwalte deine Wörter und Themenordner.</p>
+
+      <div class="manage-section">
+        <h3>Vokabel hinzufügen</h3>
+        <label for="new-swedish">Schwedisches Wort</label>
+        <input id="new-swedish" type="text" placeholder="z. B. tack">
+        <label for="new-german">Deutsche Übersetzung</label>
+        <input id="new-german" type="text" placeholder="z. B. danke">
+        <label for="new-topic">Ordner</label>
+        <select id="new-topic"></select>
+        <button class="reveal-button" onclick="addWord()">Vokabel speichern</button>
+        <p id="vocabulary-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="manage-section">
+        <h3>Vokabeln importieren</h3>
+        <p class="muted">Wähle eine Textdatei (.txt) mit einer Vokabel pro Zeile aus.</p>
+        <label for="import-topic">Zielordner</label>
+        <select id="import-topic"></select>
+        <label for="vocabulary-file">Textdatei auswählen</label>
+        <input id="vocabulary-file" class="file-input" type="file" accept=".txt,text/plain">
+        <p class="import-format">Dateiformat: <strong>hej = hallo</strong> (eine Vokabel pro Zeile).</p>
+        <div id="import-preview" class="import-preview" aria-live="polite">Nach der Dateiauswahl erscheint hier eine
+          Vorschau.</div>
+        <button id="import-button" class="reveal-button" onclick="importVocabularyFile()" disabled>Vokabeln
+          importieren</button>
+        <p id="import-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="manage-section">
+        <h3>Neuen Ordner erstellen</h3>
+        <p class="muted">Organisiere deine Vokabeln in eigenen Themen.</p>
+        <div class="inline-form">
+          <input id="new-folder-name" type="text" placeholder="Name des neuen Ordners ...">
+          <button class="small-button" onclick="addFolder()">+ Ordner</button>
+        </div>
+      </div>
+
+      <div class="manage-section">
+        <h3>Meine Themenordner</h3>
+        <div id="folder-list" class="folder-list"></div>
+      </div>
+
+      <div class="manage-section">
+        <h3>Wortübersicht</h3>
+        <div id="word-list"></div>
+      </div>
+    </section>
+
+    <section id="progress-view" class="page-view" hidden>
+      <h2>Dein Fortschritt</h2>
+      <p class="muted">Dein gemeinsamer Lernstand in beiden Lernmodi.</p>
+      <section class="streak-panel">
+        <h3>Deine Lernserie</h3>
+        <div class="streak-stats">
+          <div class="streak-stat"><strong id="stat-current-streak">0</strong><span>Aktuelle Serie</span></div>
+          <div class="streak-stat"><strong id="stat-best-streak">0</strong><span>Längste Serie</span></div>
+          <div class="streak-stat"><strong id="stat-learning-days">0</strong><span>Lerntage insgesamt</span></div>
+        </div>
+        <p id="streak-message" class="streak-message">Lerne heute zum ersten Mal und starte deine Serie.</p>
+      </section>
+      <div class="stats-grid">
+        <div class="stat-card"><strong id="stat-total">0</strong><span>Vokabeln</span></div>
+        <div class="stat-card"><strong id="stat-learning">0</strong><span>Im Karteikartenmodus</span></div>
+        <div class="stat-card"><strong id="stat-unlocked">0</strong><span>Für Schreiben freigeschaltet</span></div>
+        <div class="stat-card"><strong id="stat-mastered">0</strong><span>Langfristig gelernt</span></div>
+      </div>
+      <div class="manage-section">
+        <h3>Dein Lernsystem</h3>
+        <p>Neue Wörter beginnen im Karteikartenmodus. Nach drei sicheren Bewertungen hintereinander werden sie für den
+          Schreibmodus freigeschaltet.</p>
+        <p>Falsche Antworten im Schreibmodus bringen ein Wort zurück in den Karteikartenmodus. Sichere Wörter werden mit
+          größeren Abständen wiederholt.</p>
+      </div>
+    </section>
+
+    <section id="images-view" class="page-view" hidden>
+      <h2>Meine Bilder</h2>
+      <p class="muted">Deine Bilder bleiben ausschließlich in diesem Browser auf diesem Gerät. Sie werden nicht zu GitHub hochgeladen.</p>
+      <div class="manage-section">
+        <label for="private-image-files">Bilder auf dem iPhone auswählen</label>
+        <input id="private-image-files" class="file-input" type="file" accept="image/*" multiple>
+        <p id="private-image-status" class="muted" role="status" aria-live="polite">Noch keine Bilder ausgewählt.</p>
+      </div>
+      <div id="private-image-gallery" class="private-image-gallery"></div>
+      <div class="manage-section"><p class="muted">Wichtig: Bilder liegen nur im lokalen Browserspeicher. Safari-Daten löschen oder Speicherplatz freigeben kann sie entfernen. Sichere wichtige Bilder zusätzlich in der Dateien-App.</p></div>
+    </section>
+
+    <section id="sync-view" class="page-view" hidden>
+      <h2>Geräte-Synchronisierung</h2>
+      <p class="muted">Synchronisiere deine Lernstände direkt mit deinem GitHub-Repository. Der Token bleibt lokal in diesem Browser.</p>
+      <div class="manage-section">
+        <label for="github-token">Persönlicher GitHub-Token</label>
+        <input id="github-token" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+        <button class="reveal-button" id="sync-connect-button" type="button">Verbinden und synchronisieren</button>
+        <button class="small-button" id="sync-now-button" type="button">Jetzt synchronisieren</button>
+        <button class="small-button" id="sync-disconnect-button" type="button">Token von diesem Gerät löschen</button>
+        <p id="sync-status" class="muted" role="status" aria-live="polite">Noch nicht verbunden.</p>
+        <p class="muted">Benötigt einen Fine-grained Token für sesqual/Svenska mit „Contents: Read and write“. Gib den Token nur hier in deiner eigenen App ein – niemals im Chat.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button onclick="showPage('home')"><span class="nav-symbol">⌂</span><span>Start</span></button>
+    <button onclick="showPage('vocabulary')"><span class="nav-symbol">▤</span><span>Vokabeln</span></button>
+    <button onclick="showPage('progress')"><span class="nav-symbol">◷</span><span>Fortschritt</span></button>
+    <button onclick="showPage('images')"><span class="nav-symbol">▧</span><span>Bilder</span></button>
+    <button onclick="showPage('sync')"><span class="nav-symbol">↻</span><span>Sync</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+  <script src="sync.js"></script>
+  <script src="images.js"></script>
+</body>
+
+</html>
