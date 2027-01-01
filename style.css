@@ -1182,3 +1182,57 @@ input {
   }
 }
 .private-image-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.private-image-card{min-width:0;padding:10px;border:1px solid #E5E9EB;border-radius:13px;background:#fff}.private-image-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.private-image-card p{overflow-wrap:anywhere;font-size:12px}.private-image-card button{width:100%}
+
+
+/* Gleichmäßig verteilte Navigation und iPhone-Sicherheitsbereiche */
+header {
+  padding-top: calc(25px + env(safe-area-inset-top));
+  border-radius: 0 0 25px 25px;
+}
+.bottom-nav {
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  justify-content: stretch;
+  gap: 0;
+}
+.bottom-nav button {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 20%;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.bottom-nav button span {
+  margin-top: 0;
+  font-size: 10px;
+}
+.bottom-nav button .nav-symbol {
+  font-size: 21px;
+  line-height: 1.15;
+}
+.bottom-nav button .nav-flashcard {
+  width: 31px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.8px solid var(--navy);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: var(--navy);
+  background: #fff;
+  box-shadow: 2px 2px 0 rgba(0,82,147,.18);
+}
+.level {
+  white-space: nowrap;
+  font-size: 12px;
+}
