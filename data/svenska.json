@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "revision": 3,
-  "updatedAt": "2027-01-01T18:17:47.962Z",
+  "revision": 4,
+  "updatedAt": "2027-01-01T18:17:52.570Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -44,11 +44,11 @@
         "sv": "hej då",
         "de": "auf Wiedersehen",
         "topic": "Begrüßung",
-        "streak": 0,
+        "streak": 1,
         "unlocked": false,
-        "flashLevel": 0,
+        "flashLevel": 1,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798913870462,
         "dueWriting": 0,
         "mastered": false
       },
