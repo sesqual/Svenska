@@ -21,7 +21,7 @@
         <h1>Svenska</h1>
         <p>Din svenska resa börjar här.</p>
       </div>
-      <span class="level">Orka</span>
+      <span class="level">Orka!</span>
     </div>
   </header>
   <main>
@@ -32,13 +32,13 @@
           <h2>🇸🇪 Hej! Vad roligt att se dig.</h2>
           <p>Schön, dass du heute Schwedisch lernst.</p>
         </div>
-        <div class="streak-badge" aria-label="Aktuelle Lernserie">
-          <span class="streak-flame" aria-hidden="true">🫎</span>
-          <strong id="home-current-streak">0</strong>
-          <span>Tage in Folge</span>
+        <div class="home-side-cards">
+          <div class="streak-badge" aria-label="Aktuelle Lernserie"><span class="streak-flame" aria-hidden="true">🫎</span><strong id="home-current-streak">0</strong><span>Tage in Folge</span></div>
+          <div class="daily-card animal-today-card"><p class="eyebrow">TIER DES TAGES</p><strong id="daily-animal-swedish"></strong><span id="daily-animal-german"></span></div>
         </div>
       </section>
-      <section class="time-greeting-card"><p class="eyebrow" id="time-greeting-label">GOD DAG</p><h2 id="time-greeting-title">Hej!</h2><p id="time-greeting-subtitle">Schön, dass du da bist.</p><img id="time-greeting-image" alt="Dein persönliches Begrüßungsbild" hidden><label class="greeting-image-label" for="greeting-image-picker">Eigenes Begrüßungsbild auswählen</label><input id="greeting-image-picker" class="file-input" type="file" accept="image/*"><button id="greeting-image-clear" class="small-button" type="button" hidden>Bild entfernen</button><p class="muted greeting-image-note">Nur lokal auf diesem Gerät gespeichert – nicht im Code oder auf GitHub.</p></section><section class="daily-card animal-today-card"><p class="eyebrow">JEDEN TAG NEU</p><h2>Tier des Tages</h2><div class="animal-word"><h3 id="daily-animal-swedish"></h3><p id="daily-animal-german"></p></div></section><section class="learning">
+      <section class="time-greeting-card" id="time-greeting-card" role="button" tabindex="0" aria-label="Begrüßungsbild und Einstellungen öffnen"><img id="time-greeting-image" alt="Dein persönliches Begrüßungsbild" hidden><div class="time-greeting-overlay"><p class="eyebrow" id="time-greeting-label">GOD DAG</p><h2 id="time-greeting-title">Hej!</h2><p id="time-greeting-subtitle">Schön, dass du da bist.</p><span class="greeting-edit-hint">Bild antippen, um Bilder zu verwalten</span></div></section>
+      <section id="greeting-image-editor" class="greeting-image-editor" hidden><h3>Deine Begrüßungsbilder</h3><p class="muted">Wähle einen Zeitraum und füge mehrere Bilder hinzu. Sie werden bei jedem Öffnen abwechselnd angezeigt.</p><label for="greeting-image-period">Tageszeit</label><select id="greeting-image-period"><option value="morning">Morgens</option><option value="day">Tagsüber</option><option value="evening">Abends</option></select><label class="small-button greeting-upload-button" for="greeting-image-picker">Bilder hinzufügen</label><input id="greeting-image-picker" class="file-input" type="file" accept="image/*" multiple><div id="greeting-image-list" class="greeting-image-list"></div><button id="greeting-image-close" class="small-button" type="button">Fertig</button><p class="muted greeting-image-note">Alle Bilder bleiben nur lokal auf diesem Gerät gespeichert – nicht im Code oder auf GitHub.</p></section><section class="learning">
         <h2>Dein Lernbereich</h2>
         <div class="module-grid">
           <button class="module" onclick="openLearning('flashcards')"><strong>Karteikarten</strong><small>Wörter lernen und wiederholen</small></button>
