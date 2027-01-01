@@ -1,4 +1,4 @@
-const CACHE_NAME = 'svenska-offline-v5';
+const CACHE_NAME = 'svenska-offline-v6';
 const APP_FILES = [
   './',
   './index.html',
