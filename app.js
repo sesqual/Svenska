@@ -1,7 +1,61 @@
 
 const STORAGE_KEY = "svenska-learning-data-v1";
 
-const defaultData = { folders: [], words: [], learningDays: [], dailyContent: {} };
+const defaultData = {
+    folders: ["Begrüßung", "Familie", "Essen", "Wohnen", "Reisen", "Zeit", "Natur"],
+    words: [
+        ["hej", "hallo", "Begrüßung"],
+        ["god morgon", "guten Morgen", "Begrüßung"],
+        ["hej då", "auf Wiedersehen", "Begrüßung"],
+        ["tack", "danke", "Begrüßung"],
+        ["snälla", "bitte", "Begrüßung"],
+        ["ja", "ja", "Begrüßung"],
+        ["nej", "nein", "Begrüßung"],
+        ["jag", "ich", "Familie"],
+        ["du", "du", "Familie"],
+        ["familj", "Familie", "Familie"],
+        ["mamma", "Mama", "Familie"],
+        ["pappa", "Papa", "Familie"],
+        ["vän", "Freund / Freundin", "Familie"],
+        ["barn", "Kind", "Familie"],
+        ["mat", "Essen", "Essen"],
+        ["vatten", "Wasser", "Essen"],
+        ["kaffe", "Kaffee", "Essen"],
+        ["bröd", "Brot", "Essen"],
+        ["mjölk", "Milch", "Essen"],
+        ["äpple", "Apfel", "Essen"],
+        ["hus", "Haus", "Wohnen"],
+        ["hem", "Zuhause", "Wohnen"],
+        ["rum", "Zimmer", "Wohnen"],
+        ["dörr", "Tür", "Wohnen"],
+        ["fönster", "Fenster", "Wohnen"],
+        ["bil", "Auto", "Reisen"],
+        ["tåg", "Zug", "Reisen"],
+        ["resa", "Reise", "Reisen"],
+        ["station", "Bahnhof", "Reisen"],
+        ["idag", "heute", "Zeit"],
+        ["imorgon", "morgen", "Zeit"],
+        ["igår", "gestern", "Zeit"],
+        ["dag", "Tag", "Zeit"],
+        ["år", "Jahr", "Zeit"],
+        ["hund", "Hund", "Natur"],
+        ["katt", "Katze", "Natur"],
+        ["träd", "Baum", "Natur"],
+        ["blomma", "Blume", "Natur"]
+    ].map((item, index) => ({
+        id: "word-" + index,
+        sv: item[0],
+        de: item[1],
+        topic: item[2],
+        streak: 0,
+        unlocked: false,
+        flashLevel: 0,
+        writingLevel: 0,
+        dueFlash: 0,
+        dueWriting: 0,
+        mastered: false
+    }))
+};
 
 function loadData() {
     try {
@@ -10,56 +64,6 @@ function loadData() {
     } catch {
         return structuredClone(defaultData);
     }
-}
-
-const DATA_DB = "svenska-data";
-const DATA_DB_VERSION = 1;
-const DATA_STORE = "state";
-function openDataDb() {
-    return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DATA_DB, DATA_DB_VERSION);
-        request.onupgradeneeded = () => {
-            if (!request.result.objectStoreNames.contains(DATA_STORE)) request.result.createObjectStore(DATA_STORE);
-        };
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-    });
-}
-async function readIndexedData() {
-    const db = await openDataDb();
-    return new Promise((resolve, reject) => {
-        const request = db.transaction(DATA_STORE, "readonly").objectStore(DATA_STORE).get("current");
-        request.onsuccess = () => resolve(request.result || null);
-        request.onerror = () => reject(request.error);
-    });
-}
-async function writeIndexedData(value) {
-    const db = await openDataDb();
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction(DATA_STORE, "readwrite");
-        tx.objectStore(DATA_STORE).put(value, "current");
-        tx.oncomplete = resolve;
-        tx.onerror = () => reject(tx.error);
-        tx.onabort = () => reject(tx.error);
-    });
-}
-async function initializePersistentData() {
-    // Alte lokale Testspielstände werden bewusst nicht übernommen.
-    const local = structuredClone(defaultData);
-    try {
-        const indexed = await readIndexedData();
-        if (indexed && indexed.schemaVersion === 1 && indexed.data) {
-            data = indexed.data;
-        } else {
-            // Einmalige, verlustfreie Übernahme des bisherigen lokalen Standes.
-            await writeIndexedData({ schemaVersion: 1, revision: 0, data: local, migratedAt: new Date().toISOString() });
-            data = local;
-        }
-    } catch (error) {
-        console.error("IndexedDB nicht verfügbar; lokaler Fallback bleibt aktiv.", error);
-        data = local;
-    }
-    if (!Array.isArray(data.learningDays)) data.learningDays = [];
 }
 
 let data = loadData();
@@ -241,26 +245,96 @@ async function fetchKorpSentence() {
     };
 }
 
+async function fetchAnimalImage(animal) {
+    // Nur echte Raster-Fotodateien (JPG/JPEG) suchen; Illustrationen und Vektorgrafiken aussortieren.
+    const params = new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrsearch: '"' + animal.imageQuery + '" photograph animal',
+        gsrnamespace: "6",
+        gsrlimit: "12",
+        prop: "imageinfo",
+        iiprop: "url|mime|mediatype",
+        iiurlwidth: "1000",
+        format: "json",
+        origin: "*"
+    });
+    const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params.toString());
+    if (!response.ok) throw new Error("Das Tierbild konnte nicht geladen werden.");
+    const result = await response.json();
+    const pages = result.query && result.query.pages ? Object.values(result.query.pages) : [];
+    const candidates = pages.filter(page => {
+        const info = page.imageinfo && page.imageinfo[0];
+        const title = String(page.title || "").toLowerCase();
+        return info && info.mediatype === "BITMAP" && info.mime === "image/jpeg" && /\.jpe?g$/i.test(title);
+    });
+    if (!candidates.length) throw new Error("Kein geeignetes Tierfoto gefunden.");
+
+    // Bevorzuge Dateinamen, die die gesuchte Tierart ausdrücklich enthalten.
+    const queryWords = animal.imageQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    candidates.sort((a, b) => {
+        const score = page => queryWords.reduce((sum, word) => sum + (String(page.title).toLowerCase().includes(word) ? 1 : 0), 0);
+        return score(b) - score(a);
+    });
+    const imageInfo = candidates[0].imageinfo[0];
+    return { url: imageInfo.thumburl || imageInfo.url, version: 2 };
+}
+
 async function loadDailyContent() {
     const dateKey = getDailyDateKey();
     const animal = dailyAnimalForDate(dateKey);
     const sentenceEl = document.getElementById("daily-sentence-swedish");
     const germanEl = document.getElementById("daily-sentence-german");
+    const animalImage = document.getElementById("daily-animal-image");
+    const animalPlaceholder = document.getElementById("daily-animal-image-placeholder");
+
+    if (!data.dailyContent) data.dailyContent = {};
+    let daily = data.dailyContent;
+
     document.getElementById("daily-animal-swedish").textContent = animal.sv;
     document.getElementById("daily-animal-german").textContent = animal.de;
-    if (!data.dailyContent) data.dailyContent = {};
-    const daily = data.dailyContent;
-    if (daily.date === dateKey && daily.sentence) { renderDailySentence(daily.sentence); return; }
-    sentenceEl.textContent = "Ein echter schwedischer Satz wird geladen …";
-    germanEl.textContent = "";
-    try {
-        const sentence = await fetchKorpSentence();
-        if (getDailyDateKey() !== dateKey) return;
-        daily.date = dateKey; daily.sentence = sentence; saveData(); renderDailySentence(sentence);
-    } catch (error) {
-        sentenceEl.textContent = "Der Satz des Tages ist gerade nicht erreichbar.";
-        germanEl.textContent = "Bitte prüfe deine Internetverbindung. Ein bereits geladener Satz bleibt auf diesem Gerät gespeichert.";
+
+    if (daily.date === dateKey && daily.animal && daily.animal.sv === animal.sv && daily.animalImage && daily.animalImage.version === 2) {
+        animalImage.src = daily.animalImage.url;
+        animalImage.alt = "Tier des Tages: " + animal.de;
+        animalImage.hidden = false;
+        animalPlaceholder.hidden = true;
+    } else {
+        animalImage.hidden = true;
+        animalPlaceholder.hidden = false;
+        fetchAnimalImage(animal).then(imageData => {
+            if (getDailyDateKey() !== dateKey) return;
+            animalImage.src = imageData.url;
+            animalImage.alt = "Tier des Tages: " + animal.de;
+            animalImage.hidden = false;
+            animalPlaceholder.hidden = true;
+            daily.date = dateKey;
+            daily.animal = animal;
+            daily.animalImage = imageData;
+            saveData();
+        }).catch(() => {
+            animalPlaceholder.textContent = "Das Tierbild ist gerade nicht verfügbar.";
+        });
     }
+
+    if (daily.date === dateKey && daily.sentence) {
+        renderDailySentence(daily.sentence);
+    } else {
+        sentenceEl.textContent = "Ein echter schwedischer Satz wird geladen …";
+        germanEl.textContent = "";
+        try {
+            const sentence = await fetchKorpSentence();
+            if (getDailyDateKey() !== dateKey) return;
+            daily.date = dateKey;
+            daily.sentence = sentence;
+            saveData();
+            renderDailySentence(sentence);
+        } catch (error) {
+            sentenceEl.textContent = "Der Satz des Tages ist gerade nicht erreichbar.";
+            germanEl.textContent = "Bitte prüfe deine Internetverbindung. Ein bereits geladener Satz bleibt auf diesem Gerät gespeichert.";
+        }
+    }
+
 }
 
 function renderDailySentence(sentence) {
@@ -270,20 +344,19 @@ function renderDailySentence(sentence) {
 
 
 function saveData() {
-    // IndexedDB ist der primäre lokale Speicher; localStorage bleibt Fallback.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    writeIndexedData({ schemaVersion: 1, revision: 0, data, updatedAt: new Date().toISOString() })
-        .catch(error => console.error("Lokale Speicherung fehlgeschlagen:", error));
     window.svenskaSync?.schedule();
 }
 
-window.svenskaGetData = () => structuredClone(data);
+window.svenskaGetData = () => data;
 window.svenskaSetData = nextData => {
-    if (!nextData || typeof nextData !== "object") throw new Error("Ungültiger Datenstand.");
+    if (!nextData || !Array.isArray(nextData.folders) || !Array.isArray(nextData.words)) return;
     data = nextData;
     if (!Array.isArray(data.learningDays)) data.learningDays = [];
-    saveData();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    renderVocabulary();
     renderStreak();
+    renderProgress();
 };
 
 function makeId() {
@@ -295,8 +368,10 @@ function showPage(page) {
     document.getElementById("learning-view").hidden = page !== "learning";
     document.getElementById("vocabulary-view").hidden = page !== "vocabulary";
     document.getElementById("progress-view").hidden = page !== "progress";
-    document.getElementById("sync-view").hidden = page !== "sync";
-    document.getElementById("images-view").hidden = page !== "images";
+    const imagesView = document.getElementById("images-view");
+    const syncView = document.getElementById("sync-view");
+    if (imagesView) imagesView.hidden = page !== "images";
+    if (syncView) syncView.hidden = page !== "sync";
 
     if (page === "home") renderStreak();
     if (page === "vocabulary") renderVocabulary();
@@ -1181,58 +1256,30 @@ flashcardStack.addEventListener("click", event => {
 });
 
 
-// --- Schwedisches Bild des Tages: sechs Tageszeiten, vier Jahreszeiten ---
-const SWEDEN_PHOTO_DB = "svenska-sweden-photo-cache-v5";
-const PHOTO_TIMES = [
-    { id: "morning", label: "MORGENBILD", title: "En ny dag i Sverige", start: 5, end: 9 },
-    { id: "forenoon", label: "VORMITTAGBILD", title: "Sverige på förmiddagen", start: 9, end: 12 },
-    { id: "noon", label: "MITTAGBILD", title: "Mitt på dagen", start: 12, end: 14 },
-    { id: "afternoon", label: "NACHMITTAGBILD", title: "En eftermiddag i Sverige", start: 14, end: 18 },
-    { id: "evening", label: "ABENDBILD", title: "En svensk kväll", start: 18, end: 22 },
-    { id: "night", label: "NACHTBILD", title: "Natt i Sverige", start: 22, end: 5 }
-];
-const SWEDISH_SEASONS = [
-    { id: "winter", months: [11, 0, 1], query: "Sweden winter landscape lake forest mountains countryside village" },
-    { id: "spring", months: [2, 3, 4], query: "Sweden spring landscape lake forest coast countryside" },
-    { id: "summer", months: [5, 6, 7], query: "Sweden summer landscape archipelago lake forest countryside" },
-    { id: "autumn", months: [8, 9, 10], query: "Sweden autumn landscape forest lake countryside coast" }
-];
-
-function currentSwedishSeason(date = new Date()) {
-    const month = date.getMonth();
-    return SWEDISH_SEASONS.find(season => season.months.includes(month)) || SWEDISH_SEASONS[0];
-}
-function currentPhotoTime(date = new Date()) {
-    const hour = date.getHours();
-    return PHOTO_TIMES.find(slot => slot.start < slot.end ? hour >= slot.start && hour < slot.end : hour >= slot.start || hour < slot.end) || PHOTO_TIMES[0];
-}
-function openPhotoDatabase() {
-    return new Promise((resolve, reject) => {
-        const request = indexedDB.open(SWEDEN_PHOTO_DB, 1);
-        request.onupgradeneeded = () => {
-            if (!request.result.objectStoreNames.contains("photos")) request.result.createObjectStore("photos");
-        };
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
+// Enter im Schreibmodus prüft die eingegebene Übersetzung direkt.
+const writingAnswerInput = document.getElementById("writing-answer");
+if (writingAnswerInput) {
+    writingAnswerInput.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            checkWritingAnswer();
+        }
     });
 }
-async function readCachedSwedenPhoto(key) {
-    try {
-        const db = await openPhotoDatabase();
-        return await new Promise((resolve, reject) => {
-            const request = db.transaction("photos", "readonly").objectStore("photos").get(key);
-            request.onsuccess = () => resolve(request.result || null);
-            request.onerror = () => reject(request.error);
+
+saveData();
+showPage("home");
+loadDailyContent();
+
+
+// Zeigt den gespeicherten Lernstand direkt beim Öffnen der App an.
+renderStreak();
+
+// App-Oberfläche und die sechs ausgewählten Offlinebilder für spätere Offline-Nutzung sichern.
+if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(error => {
+            console.warn('Offline-Speicherung konnte nicht aktiviert werden:', error);
         });
-    } catch { return null; }
+    });
 }
-async function saveCachedSwedenPhoto(key, value) {
-    try {
-        const db = await openPhotoDatabase();
-        await new Promise((resolve, reject) => {
-            const transaction = db.transaction("photos", "readwrite");
-            transaction.objectStore("photos").put(value, key);
-            transaction.oncomplete = resolve;
-            transaction.onerror = () => reject(transaction.error);
-        });
-    } catch (error) { console.warn("Bild ko
