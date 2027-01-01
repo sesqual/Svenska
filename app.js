@@ -1,61 +1,7 @@
 
 const STORAGE_KEY = "svenska-learning-data-v1";
 
-const defaultData = {
-    folders: ["Begrüßung", "Familie", "Essen", "Wohnen", "Reisen", "Zeit", "Natur"],
-    words: [
-        ["hej", "hallo", "Begrüßung"],
-        ["god morgon", "guten Morgen", "Begrüßung"],
-        ["hej då", "auf Wiedersehen", "Begrüßung"],
-        ["tack", "danke", "Begrüßung"],
-        ["snälla", "bitte", "Begrüßung"],
-        ["ja", "ja", "Begrüßung"],
-        ["nej", "nein", "Begrüßung"],
-        ["jag", "ich", "Familie"],
-        ["du", "du", "Familie"],
-        ["familj", "Familie", "Familie"],
-        ["mamma", "Mama", "Familie"],
-        ["pappa", "Papa", "Familie"],
-        ["vän", "Freund / Freundin", "Familie"],
-        ["barn", "Kind", "Familie"],
-        ["mat", "Essen", "Essen"],
-        ["vatten", "Wasser", "Essen"],
-        ["kaffe", "Kaffee", "Essen"],
-        ["bröd", "Brot", "Essen"],
-        ["mjölk", "Milch", "Essen"],
-        ["äpple", "Apfel", "Essen"],
-        ["hus", "Haus", "Wohnen"],
-        ["hem", "Zuhause", "Wohnen"],
-        ["rum", "Zimmer", "Wohnen"],
-        ["dörr", "Tür", "Wohnen"],
-        ["fönster", "Fenster", "Wohnen"],
-        ["bil", "Auto", "Reisen"],
-        ["tåg", "Zug", "Reisen"],
-        ["resa", "Reise", "Reisen"],
-        ["station", "Bahnhof", "Reisen"],
-        ["idag", "heute", "Zeit"],
-        ["imorgon", "morgen", "Zeit"],
-        ["igår", "gestern", "Zeit"],
-        ["dag", "Tag", "Zeit"],
-        ["år", "Jahr", "Zeit"],
-        ["hund", "Hund", "Natur"],
-        ["katt", "Katze", "Natur"],
-        ["träd", "Baum", "Natur"],
-        ["blomma", "Blume", "Natur"]
-    ].map((item, index) => ({
-        id: "word-" + index,
-        sv: item[0],
-        de: item[1],
-        topic: item[2],
-        streak: 0,
-        unlocked: false,
-        flashLevel: 0,
-        writingLevel: 0,
-        dueFlash: 0,
-        dueWriting: 0,
-        mastered: false
-    }))
-};
+const defaultData = { folders: [], words: [], learningDays: [], dailyContent: {} };
 
 function loadData() {
     try {
