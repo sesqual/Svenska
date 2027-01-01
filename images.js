@@ -24,4 +24,5 @@ close.addEventListener("click",closeEditor);period.addEventListener("change",ren
 picker.addEventListener("change",async()=>{const files=Array.from(picker.files||[]).filter(f=>f.type.startsWith("image/"));for(const file of files){const item={id:"greeting-"+Date.now()+"-"+Math.random().toString(36).slice(2),period:period.value,name:file.name,blob:file,addedAt:Date.now()};await write(item);images.push(item);}picker.value="";renderList();showForTime();});
 readAll().then(async rows=>{images=rows.filter(x=>x.id!=="time-greeting"&&x.period&&x.blob);const legacy=rows.find(x=>x.id==="time-greeting"&&x.blob);if(legacy){const item={id:"greeting-legacy-"+Date.now(),period:"day",name:legacy.name||"Begrüßungsbild",blob:legacy.blob,addedAt:Date.now()};await write(item);await remove("time-greeting");images.push(item);}showForTime();}).catch(()=>{});
 window.addEventListener("focus",showForTime);
+window.addEventListener("svenska-greeting-refresh",showForTime);
 })();
