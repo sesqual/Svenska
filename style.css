@@ -1378,3 +1378,29 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
     min-height: 105px;
   }
 }
+
+/* Begrüßungsfoto füllt den gesamten Bildkasten */
+#time-greeting-image:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  margin: 0;
+  border-radius: inherit;
+  z-index: 0;
+}
+#time-greeting-image[hidden] {
+  display: none;
+}
+.time-greeting-overlay {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 420px) {
+  .time-greeting-card {
+    margin-top: 7px;
+  }
+}
