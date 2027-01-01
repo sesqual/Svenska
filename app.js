@@ -1014,6 +1014,17 @@ function renderVocabulary() {
         const content = document.createElement("div");
         content.className = "folder-content";
 
+        const removeFolder = document.createElement("button");
+        removeFolder.type = "button";
+        removeFolder.className = "small-button";
+        removeFolder.textContent = "Ordner löschen";
+        removeFolder.onclick = event => {
+            event.preventDefault();
+            event.stopPropagation();
+            deleteFolder(folder);
+        };
+        content.appendChild(removeFolder);
+
         if (wordsInFolder.length === 0) {
             const empty = document.createElement("p");
             empty.className = "folder-empty";
@@ -1076,6 +1087,20 @@ function editWord(id) {
     document.getElementById("new-topic").value = word.topic;
     document.querySelector("#vocabulary-view .manage-section:nth-of-type(2) h3").textContent = "Vokabel bearbeiten";
     document.getElementById("new-swedish").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function deleteFolder(folder) {
+    const wordsInFolder = data.words.filter(word => word.topic === folder);
+    const message = wordsInFolder.length
+        ? 'Möchtest du den Ordner „' + folder + '“ und alle ' + wordsInFolder.length + ' darin enthaltenen Vokabeln wirklich löschen?'
+        : 'Möchtest du den leeren Ordner „' + folder + '“ wirklich löschen?';
+    if (!confirm(message)) return;
+
+    data.folders = data.folders.filter(item => item !== folder);
+    data.words = data.words.filter(word => word.topic !== folder);
+    saveData();
+    renderVocabulary();
+    populateTopicSelect();
 }
 
 function deleteWord(id) {
