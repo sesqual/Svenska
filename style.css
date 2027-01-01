@@ -1419,3 +1419,19 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
 .time-greeting-card:has(#time-greeting-image:not([hidden])) {
   background: transparent;
 }
+
+
+/* Unteren iPhone-Sicherheitsbereich vollständig in die Navigation einbeziehen */
+.bottom-nav {
+  background: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: env(safe-area-inset-bottom);
+  background: #fff;
+}
