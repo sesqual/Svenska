@@ -356,6 +356,7 @@ function renderTimeGreeting() {
     document.getElementById("time-greeting-label").textContent = greeting[0];
     document.getElementById("time-greeting-title").textContent = greeting[1];
     document.getElementById("time-greeting-subtitle").textContent = greeting[2];
+    window.dispatchEvent(new Event("svenska-greeting-refresh"));
 }
 function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
