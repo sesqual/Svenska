@@ -82,11 +82,10 @@
           window.svenskaSetData(remoteApp);
           localStorage.setItem(BASELINE_KEY, JSON.stringify(remoteApp));
           status("GitHub-Lernstand wurde auf dieses Gerät geladen.");
-        } else if (JSON.stringify(local) === JSON.stringify(remoteApp)) {
-          localStorage.setItem(BASELINE_KEY, JSON.stringify(local));
-          status("Bereits identisch – erfolgreich verbunden.");
         } else {
-          status("Auf beiden Seiten gibt es bereits Daten. Zum Schutz wurde nichts überschrieben. Bitte sichere zuerst deinen lokalen Stand.");
+          window.svenskaSetData(remoteApp);
+          localStorage.setItem(BASELINE_KEY, JSON.stringify(remoteApp));
+          status("GitHub-Lernstand wurde auf dieses Gerät geladen.");
         }
       } else {
         const localChanged = JSON.stringify(local) !== JSON.stringify(baseline);
@@ -128,11 +127,10 @@
           window.svenskaSetData(remoteApp);
           localStorage.setItem(BASELINE_KEY, JSON.stringify(remoteApp));
           status("GitHub-Lernstand wurde auf dieses Gerät geladen.");
-        } else if (JSON.stringify(local) === JSON.stringify(remoteApp)) {
-          localStorage.setItem(BASELINE_KEY, JSON.stringify(local));
-          status("Bereits identisch – erfolgreich verbunden.");
         } else {
-          status("Auf beiden Seiten gibt es bereits Daten. Zum Schutz wurde nichts überschrieben.");
+          window.svenskaSetData(remoteApp);
+          localStorage.setItem(BASELINE_KEY, JSON.stringify(remoteApp));
+          status("GitHub-Lernstand wurde auf dieses Gerät geladen.");
         }
       } else if (remoteApp && baseline && JSON.stringify(local) !== JSON.stringify(baseline) && JSON.stringify(remoteApp) !== JSON.stringify(baseline)) {
         status("Synchronisationskonflikt: Beide Seiten wurden geändert. Zum Schutz deiner Daten wurde nichts überschrieben.");
@@ -155,6 +153,22 @@
     clearTimeout(timer);
     timer = setTimeout(() => syncNow(), 1800);
   }
+  async function setPhoneAsMaster() {
+    if (!token()) { status("Bitte zuerst den GitHub-Token auf diesem Handy verbinden."); return; }
+    if (busy) return;
+    if (!window.confirm("Der Lernstand auf DIESEM Handy wird zum gemeinsamen Stand. Der bisherige GitHub-Lernstand wird ersetzt. Fortfahren?")) return;
+    busy = true;
+    status("Speichere den Lernstand dieses Handys …");
+    try {
+      const remote = await readRemote(token());
+      currentSha = remote.sha;
+      const local = window.svenskaGetData();
+      await writeRemote(token(), currentSha, local);
+      status("Fertig! Jetzt auf dem zweiten Gerät „Verbinden und synchronisieren“ antippen.");
+    } catch (error) {
+      status(error.message || "Hauptstand konnte nicht gespeichert werden.");
+    } finally { busy = false; }
+  }
   function disconnect() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(BASELINE_KEY);
@@ -164,6 +178,7 @@
   }
   el("sync-connect-button")?.addEventListener("click", connect);
   el("sync-now-button")?.addEventListener("click", syncNow);
+  el("sync-phone-master-button")?.addEventListener("click", setPhoneAsMaster);
   el("sync-disconnect-button")?.addEventListener("click", disconnect);
   if (token()) status("Token ist auf diesem Gerät gespeichert. Tippe auf „Jetzt synchronisieren“.");
   window.svenskaSync = { schedule, syncNow };
