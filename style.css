@@ -1411,3 +1411,11 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
     margin-bottom: 13px;
   }
 }
+
+/* Blaugrauer Platzhalter nur solange kein eigenes Begrüßungsbild vorhanden ist */
+.time-greeting-card {
+  background: linear-gradient(135deg, #315f70, #20364d);
+}
+.time-greeting-card:has(#time-greeting-image:not([hidden])) {
+  background: transparent;
+}
