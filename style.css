@@ -1249,3 +1249,30 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
 .animal-today-card { margin:0 0 18px; }
 .animal-today-card .animal-word { padding:0; }
 .bottom-nav button { flex:1 1 0; width:25%; }
+
+
+/* Startseite: kompakte Tageskarten und Begrüßungsbild */
+.home-side-cards{display:flex;flex-direction:column;gap:8px;flex:0 0 116px}
+.home-side-cards .streak-badge{width:100%;min-height:82px;flex-basis:auto;padding:7px}
+.home-side-cards .streak-flame{font-size:23px}
+.home-side-cards .streak-badge strong{font-size:22px}
+.animal-today-card{background:#fff;border:1px solid #e5e9eb;border-radius:13px;padding:8px 9px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.animal-today-card .eyebrow{font-size:8px;letter-spacing:1px;margin:0}
+.animal-today-card strong{font-size:16px;line-height:1.2}
+.animal-today-card span{font-size:10px;color:#71808a}
+.time-greeting-card{position:relative;min-height:220px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#315f70,#20364d);color:white;cursor:pointer;margin:8px 0 22px;display:flex;align-items:stretch}
+.time-greeting-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.time-greeting-overlay{position:relative;z-index:1;width:100%;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,rgba(10,25,40,.76),rgba(10,25,40,.06) 90%)}
+.time-greeting-overlay .eyebrow{color:var(--gold);margin:0 0 6px}
+.time-greeting-overlay h2{margin:0 0 5px;font-size:25px}
+.time-greeting-overlay p{margin:0;color:white}
+.greeting-edit-hint{font-size:11px;margin-top:18px;color:#fff;opacity:.85}
+.greeting-image-editor{background:#fff;border:1px solid #e5e9eb;border-radius:16px;padding:16px;margin:0 0 22px}
+.greeting-image-editor h3{margin-top:0}
+.greeting-upload-button{display:inline-block;margin:8px 0;cursor:pointer;text-align:center}
+.greeting-image-list{display:grid;gap:8px;margin:12px 0}
+.greeting-image-row{display:flex;align-items:center;gap:10px;padding:7px;background:var(--cream);border-radius:10px}
+.greeting-image-row img{width:58px;height:48px;object-fit:cover;border-radius:7px}
+.greeting-image-row span{flex:1;font-size:12px;overflow-wrap:anywhere}
+.greeting-image-row button{border:0;border-radius:8px;padding:8px;background:#e9edf0;color:var(--navy)}
+@media(max-width:420px){.home-side-cards{flex-basis:100px}.time-greeting-card{min-height:205px}}
