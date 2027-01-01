@@ -343,6 +343,20 @@ function renderDailySentence(sentence) {
 }
 
 
+function renderDailyAnimal() {
+    const animal = dailyAnimalForDate(getDailyDateKey());
+    document.getElementById("daily-animal-swedish").textContent = animal.sv;
+    document.getElementById("daily-animal-german").textContent = animal.de;
+}
+function renderTimeGreeting() {
+    const hour = new Date().getHours();
+    const greeting = hour < 11 ? ["GUTEN MORGEN","God morgon!","Schön, dass du in den Tag startest."]
+        : hour < 18 ? ["GUTEN TAG","Hej! Vad roligt att se dig.","Ein paar schwedische Wörter passen immer."]
+        : ["GUTEN ABEND","God kväll!","Lass den Tag mit etwas Schwedisch ausklingen."];
+    document.getElementById("time-greeting-label").textContent = greeting[0];
+    document.getElementById("time-greeting-title").textContent = greeting[1];
+    document.getElementById("time-greeting-subtitle").textContent = greeting[2];
+}
 function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     window.svenskaSync?.schedule();
@@ -367,12 +381,10 @@ function showPage(page) {
     document.getElementById("learning-view").hidden = page !== "learning";
     document.getElementById("vocabulary-view").hidden = page !== "vocabulary";
     document.getElementById("progress-view").hidden = page !== "progress";
-    const imagesView = document.getElementById("images-view");
     const syncView = document.getElementById("sync-view");
-    if (imagesView) imagesView.hidden = page !== "images";
     if (syncView) syncView.hidden = page !== "sync";
 
-    if (page === "home") renderStreak();
+    if (page === "home") { renderStreak(); renderTimeGreeting(); renderDailyAnimal(); }
     if (page === "vocabulary") renderVocabulary();
     if (page === "progress") renderProgress();
 
