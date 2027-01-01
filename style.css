@@ -1435,3 +1435,17 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
   height: env(safe-area-inset-bottom);
   background: #fff;
 }
+
+
+/* Untere Navigation etwas flacher; Kopfbereich 2 Pixel höher */
+.bottom-nav {
+  padding-bottom: 0;
+}
+.bottom-nav::after {
+  height: 0;
+}
+@media (max-width: 420px) {
+  header {
+    padding-bottom: 12px;
+  }
+}
