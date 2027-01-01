@@ -1268,7 +1268,6 @@ if (writingAnswerInput) {
 
 saveData();
 showPage("home");
-loadDailyContent();
 
 
 // Zeigt den gespeicherten Lernstand direkt beim Öffnen der App an.
