@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "revision": 1,
-  "updatedAt": "2027-01-01T18:13:29.337Z",
+  "revision": 2,
+  "updatedAt": "2027-01-01T18:17:44.430Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -18,11 +18,11 @@
         "sv": "hej",
         "de": "hallo",
         "topic": "Begrüßung",
-        "streak": 0,
+        "streak": 1,
         "unlocked": false,
-        "flashLevel": 0,
+        "flashLevel": 1,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798913862080,
         "dueWriting": 0,
         "mastered": false
       },
@@ -521,6 +521,8 @@
         "mastered": false
       }
     ],
-    "learningDays": []
+    "learningDays": [
+      "2027-01-01"
+    ]
   }
 }
