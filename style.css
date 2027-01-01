@@ -1404,3 +1404,10 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
     margin-top: 7px;
   }
 }
+
+/* Abstand zwischen Begrüßungsbild und Tageskarten weiter reduzieren */
+@media (max-width: 420px) {
+  .time-greeting-card {
+    margin-bottom: 13px;
+  }
+}
