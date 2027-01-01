@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "revision": 11,
-  "updatedAt": "2027-01-01T23:26:50.466Z",
+  "revision": 12,
+  "updatedAt": "2027-01-01T23:26:57.343Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -174,11 +174,11 @@
         "sv": "vän",
         "de": "Freund / Freundin",
         "topic": "Familie",
-        "streak": 0,
+        "streak": 1,
         "unlocked": false,
-        "flashLevel": 0,
+        "flashLevel": 1,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798932415190,
         "dueWriting": 0,
         "mastered": false
       },
