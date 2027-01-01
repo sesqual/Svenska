@@ -1352,3 +1352,11 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
     padding-bottom: 15px;
   }
 }
+
+/* Blauen Kopfbereich weitere 10 Pixel flacher */
+@media (max-width: 420px) {
+  header {
+    padding-top: calc(7px + env(safe-area-inset-top));
+    padding-bottom: 5px;
+  }
+}
