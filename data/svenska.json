@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "revision": 2,
-  "updatedAt": "2027-01-01T18:17:44.430Z",
+  "revision": 3,
+  "updatedAt": "2027-01-01T18:17:47.962Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -31,11 +31,11 @@
         "sv": "god morgon",
         "de": "guten Morgen",
         "topic": "Begrüßung",
-        "streak": 0,
+        "streak": 1,
         "unlocked": false,
-        "flashLevel": 0,
+        "flashLevel": 1,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798913865912,
         "dueWriting": 0,
         "mastered": false
       },
