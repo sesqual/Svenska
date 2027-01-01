@@ -1344,3 +1344,11 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
   .module strong { font-size: 15px; }
   .module small { font-size: 11px; margin-top: 6px; }
 }
+
+/* Blauen Kopfbereich minimal flacher */
+@media (max-width: 420px) {
+  header {
+    padding-top: calc(17px + env(safe-area-inset-top));
+    padding-bottom: 15px;
+  }
+}
