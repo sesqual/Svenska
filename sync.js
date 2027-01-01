@@ -155,22 +155,6 @@
     clearTimeout(timer);
     timer = setTimeout(() => syncNow(), 1800);
   }
-  async function setPhoneAsMaster() {
-    if (!token()) { status("Bitte zuerst den GitHub-Token auf diesem Handy verbinden."); return; }
-    if (busy) return;
-    if (!window.confirm("Der Lernstand auf DIESEM Handy wird zum Hauptstand. Der bisherige GitHub-Lernstand wird ersetzt. Möchtest du fortfahren?")) return;
-    busy = true;
-    status("Übernehme den Lernstand dieses Handys …");
-    try {
-      const remote = await readRemote(token());
-      currentSha = remote.sha;
-      const local = window.svenskaGetData();
-      await writeRemote(token(), currentSha, local);
-      status("Fertig! Der Lernstand dieses Handys ist jetzt der gemeinsame Stand. Verbinde das zweite Gerät erneut und synchronisiere dort.");
-    } catch (error) {
-      status(error.message || "Hauptstand konnte nicht festgelegt werden.");
-    } finally { busy = false; }
-  }
   function disconnect() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(BASELINE_KEY);
@@ -180,7 +164,6 @@
   }
   el("sync-connect-button")?.addEventListener("click", connect);
   el("sync-now-button")?.addEventListener("click", syncNow);
-  el("sync-phone-master-button")?.addEventListener("click", setPhoneAsMaster);
   el("sync-disconnect-button")?.addEventListener("click", disconnect);
   if (token()) status("Token ist auf diesem Gerät gespeichert. Tippe auf „Jetzt synchronisieren“.");
   window.svenskaSync = { schedule, syncNow };
