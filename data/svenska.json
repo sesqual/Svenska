@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "revision": 5,
-  "updatedAt": "2027-01-01T18:30:57.523Z",
+  "revision": 6,
+  "updatedAt": "2027-01-01T18:31:05.474Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -74,7 +74,7 @@
         "unlocked": false,
         "flashLevel": 0,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798828262661,
         "dueWriting": 0,
         "mastered": false
       },
@@ -87,7 +87,7 @@
         "unlocked": false,
         "flashLevel": 0,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798828264912,
         "dueWriting": 0,
         "mastered": false
       },
