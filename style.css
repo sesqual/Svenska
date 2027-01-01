@@ -1236,3 +1236,16 @@ header {
   white-space: nowrap;
   font-size: 12px;
 }
+
+html { background: var(--navy); }
+body { background: var(--cream); }
+header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px + env(safe-area-inset-top)); }
+.time-greeting-card { margin: 0 0 18px; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid #E5E9EB; }
+.time-greeting-card h2 { margin: 6px 0; font-size: 22px; }
+.time-greeting-card > p:not(.eyebrow) { color: #71808A; margin: 5px 0 12px; }
+#time-greeting-image { display:block; width:100%; max-height:230px; object-fit:cover; border-radius:13px; margin:12px 0; }
+.greeting-image-label { display:block; font-size:13px; font-weight:650; margin:12px 0 5px; }
+.greeting-image-note { font-size:11px; line-height:1.4; margin-bottom:0; }
+.animal-today-card { margin:0 0 18px; }
+.animal-today-card .animal-word { padding:0; }
+.bottom-nav button { flex:1 1 0; width:25%; }
