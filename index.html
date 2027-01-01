@@ -21,7 +21,7 @@
         <h1>Svenska</h1>
         <p>Din svenska resa börjar här.</p>
       </div>
-      <span class="level">Nybörjare</span>
+      <span class="level">Orka</span>
     </div>
   </header>
   <main>
@@ -38,7 +38,7 @@
           <span>Tage in Folge</span>
         </div>
       </section>
-      <section class="learning">
+      <section class="time-greeting-card"><p class="eyebrow" id="time-greeting-label">GOD DAG</p><h2 id="time-greeting-title">Hej!</h2><p id="time-greeting-subtitle">Schön, dass du da bist.</p><img id="time-greeting-image" alt="Dein persönliches Begrüßungsbild" hidden><label class="greeting-image-label" for="greeting-image-picker">Eigenes Begrüßungsbild auswählen</label><input id="greeting-image-picker" class="file-input" type="file" accept="image/*"><button id="greeting-image-clear" class="small-button" type="button" hidden>Bild entfernen</button><p class="muted greeting-image-note">Nur lokal auf diesem Gerät gespeichert – nicht im Code oder auf GitHub.</p></section><section class="daily-card animal-today-card"><p class="eyebrow">JEDEN TAG NEU</p><h2>Tier des Tages</h2><div class="animal-word"><h3 id="daily-animal-swedish"></h3><p id="daily-animal-german"></p></div></section><section class="learning">
         <h2>Dein Lernbereich</h2>
         <div class="module-grid">
           <button class="module" onclick="openLearning('flashcards')"><strong>Karteikarten</strong><small>Wörter lernen und wiederholen</small></button>
@@ -71,20 +71,12 @@
       <div class="stats-grid"><div class="stat-card"><strong id="stat-total">0</strong><span>Vokabeln</span></div><div class="stat-card"><strong id="stat-learning">0</strong><span>Im Karteikartenmodus</span></div><div class="stat-card"><strong id="stat-unlocked">0</strong><span>Für Schreiben freigeschaltet</span></div><div class="stat-card"><strong id="stat-mastered">0</strong><span>Langfristig gelernt</span></div></div>
       <div class="manage-section"><h3>Dein Lernsystem</h3><p>Neue Wörter beginnen im Karteikartenmodus. Nach drei sicheren Bewertungen hintereinander werden sie für den Schreibmodus freigeschaltet.</p><p>Falsche Antworten im Schreibmodus bringen ein Wort zurück in den Karteikartenmodus. Sichere Wörter werden mit größeren Abständen wiederholt.</p></div>
     </section>
-    <section id="images-view" class="page-view" hidden>
-      <h2>Meine Bilder</h2><p class="muted">Deine Bilder bleiben ausschließlich in diesem Browser auf diesem Gerät. Sie werden nicht zu GitHub hochgeladen.</p>
-      <div class="manage-section"><label for="private-image-files">Bilder auf dem iPhone auswählen</label><input id="private-image-files" class="file-input" type="file" accept="image/*" multiple><p id="private-image-status" class="muted" role="status" aria-live="polite">Noch keine Bilder ausgewählt.</p></div>
-      <div id="private-image-gallery" class="private-image-gallery"></div>
-      <div class="manage-section"><p class="muted">Wichtig: Bilder liegen nur im lokalen Browserspeicher. Safari-Daten löschen oder Speicherplatz freigeben kann sie entfernen. Sichere wichtige Bilder zusätzlich in der Dateien-App.</p></div>
-    </section>
     <section id="sync-view" class="page-view" hidden>
       <h2>Geräte-Synchronisierung</h2><p class="muted">Synchronisiere deine Lernstände direkt mit deinem GitHub-Repository. Der Token bleibt lokal in diesem Browser.</p>
       <div class="manage-section"><label for="github-token">Persönlicher GitHub-Token</label><input id="github-token" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false"><button class="reveal-button" id="sync-connect-button" type="button">Verbinden und synchronisieren</button><button class="small-button" id="sync-now-button" type="button">Jetzt synchronisieren</button><button class="small-button" id="sync-disconnect-button" type="button">Token von diesem Gerät löschen</button><p id="sync-status" class="muted" role="status" aria-live="polite">Noch nicht verbunden.</p><p class="muted">Benötigt einen Fine-grained Token für sesqual/Svenska mit „Contents: Read and write“. Gib den Token nur hier in deiner eigenen App ein – niemals im Chat.</p></div>
     </section>
   </main>
-  <nav class="bottom-nav">
-    <button onclick="showPage('home')"><span class="nav-symbol">⌂</span><span>Start</span></button><button onclick="showPage('vocabulary')"><span class="nav-symbol nav-flashcard" aria-label="Karteikarte">hej</span><span>Vokabeln</span></button><button onclick="showPage('progress')"><span class="nav-symbol">◷</span><span>Fortschritt</span></button><button onclick="showPage('images')"><span class="nav-symbol">▧</span><span>Bilder</span></button><button onclick="showPage('sync')"><span class="nav-symbol">↻</span><span>Sync</span></button>
-  </nav>
+  <nav class="bottom-nav"><button onclick="showPage('home')"><span class="nav-symbol">⌂</span><span>Start</span></button><button onclick="showPage('vocabulary')"><span class="nav-symbol nav-flashcard">hej</span><span>Vokabeln</span></button><button onclick="showPage('progress')"><span class="nav-symbol">◷</span><span>Fortschritt</span></button><button onclick="showPage('sync')"><span class="nav-symbol">↻</span><span>Sync</span></button></nav>
   <script src="app.js"></script><script src="sync.js"></script><script src="images.js"></script>
 </body>
 </html>
