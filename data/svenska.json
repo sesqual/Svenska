@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "revision": 10,
-  "updatedAt": "2027-01-01T23:26:46.773Z",
+  "revision": 11,
+  "updatedAt": "2027-01-01T23:26:50.466Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -161,11 +161,11 @@
         "sv": "pappa",
         "de": "Papa",
         "topic": "Familie",
-        "streak": 0,
+        "streak": 1,
         "unlocked": false,
-        "flashLevel": 0,
+        "flashLevel": 1,
         "writingLevel": 0,
-        "dueFlash": 0,
+        "dueFlash": 1798932408393,
         "dueWriting": 0,
         "mastered": false
       },
