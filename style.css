@@ -1360,3 +1360,21 @@ header { margin-top: calc(-1 * env(safe-area-inset-top)); padding-top: calc(25px
     padding-bottom: 5px;
   }
 }
+
+/* Feinschliff Startseite */
+@media (max-width: 420px) {
+  header {
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: 10px;
+  }
+  .time-greeting-card {
+    margin-top: 9px;
+    background: transparent;
+  }
+  .time-greeting-card > img {
+    border-radius: inherit;
+  }
+  .module {
+    min-height: 105px;
+  }
+}
