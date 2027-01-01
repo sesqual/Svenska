@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#20364D">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Svenska">
@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <meta property="og:title" content="Svenska – Schwedisch lernen">
-  <meta property="og:description" content="Deine persönliche Schwedisch-Lernapp auf A1-Niveau.">
+  <meta property="og:description" content="Deine persönliche Schwedisch-Lernapp für Anfänger.">
   <title>Svenska – Schwedisch lernen</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,7 +21,7 @@
         <h1>Svenska</h1>
         <p>Din svenska resa börjar här.</p>
       </div>
-      <span class="level">A1</span>
+      <span class="level">Nybörjare</span>
     </div>
   </header>
   <main>
@@ -44,13 +44,6 @@
           <button class="module" onclick="openLearning('flashcards')"><strong>Karteikarten</strong><small>Wörter lernen und wiederholen</small></button>
           <button class="module" onclick="openLearning('writing')"><strong>Schreibmodus</strong><small>Übersetzungen selbst schreiben</small></button>
         </div>
-      </section>
-      <section class="daily-section" aria-label="Satz des Tages">
-        <article class="daily-card sentence-card">
-          <div class="daily-card-heading"><div><p class="eyebrow">DAGENS MENING</p><h2>Satz des Tages</h2></div><span class="daily-tag">Jeden Tag neu</span></div>
-          <p id="daily-sentence-swedish" class="daily-swedish">Der Satz wird geladen …</p>
-          <p id="daily-sentence-german" class="daily-german"></p>
-        </article>
       </section>
     </section>
     <section id="learning-view" class="page-view" hidden>
@@ -90,7 +83,7 @@
     </section>
   </main>
   <nav class="bottom-nav">
-    <button onclick="showPage('home')"><span class="nav-symbol">⌂</span><span>Start</span></button><button onclick="showPage('vocabulary')"><span class="nav-symbol">▤</span><span>Vokabeln</span></button><button onclick="showPage('progress')"><span class="nav-symbol">◷</span><span>Fortschritt</span></button><button onclick="showPage('images')"><span class="nav-symbol">▧</span><span>Bilder</span></button><button onclick="showPage('sync')"><span class="nav-symbol">↻</span><span>Sync</span></button>
+    <button onclick="showPage('home')"><span class="nav-symbol">⌂</span><span>Start</span></button><button onclick="showPage('vocabulary')"><span class="nav-symbol nav-flashcard" aria-label="Karteikarte">hej</span><span>Vokabeln</span></button><button onclick="showPage('progress')"><span class="nav-symbol">◷</span><span>Fortschritt</span></button><button onclick="showPage('images')"><span class="nav-symbol">▧</span><span>Bilder</span></button><button onclick="showPage('sync')"><span class="nav-symbol">↻</span><span>Sync</span></button>
   </nav>
   <script src="app.js"></script><script src="sync.js"></script><script src="images.js"></script>
 </body>
