@@ -1,4 +1,4 @@
-const CACHE_NAME = 'svenska-offline-v7';
+const CACHE_NAME = 'svenska-offline-v8';
 const APP_FILES = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const APP_FILES = [
   './sync.js',
   './images.js',
   './manifest.webmanifest',
+  './icon.png',
 ];
 
 self.addEventListener('install', event => {
