@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "revision": 1,
-  "updatedAt": "2027-01-01T16:21:37.883Z",
+  "updatedAt": "2027-01-01T18:13:29.337Z",
   "appData": {
     "folders": [
       "Begrüßung",
@@ -18,11 +18,11 @@
         "sv": "hej",
         "de": "hallo",
         "topic": "Begrüßung",
-        "streak": 1,
+        "streak": 0,
         "unlocked": false,
-        "flashLevel": 1,
+        "flashLevel": 0,
         "writingLevel": 0,
-        "dueFlash": 1798904645175,
+        "dueFlash": 0,
         "dueWriting": 0,
         "mastered": false
       },
@@ -506,11 +506,21 @@
         "dueFlash": 0,
         "dueWriting": 0,
         "mastered": false
+      },
+      {
+        "id": "word-1798826137467-e8yku",
+        "sv": "cykel",
+        "de": "Fahrrad",
+        "topic": "Reisen",
+        "streak": 0,
+        "unlocked": false,
+        "flashLevel": 0,
+        "writingLevel": 0,
+        "dueFlash": 0,
+        "dueWriting": 0,
+        "mastered": false
       }
     ],
-    "learningDays": [
-      "2027-01-01"
-    ],
-    "dailyContent": {}
+    "learningDays": []
   }
 }
